@@ -1,11 +1,29 @@
+.layout {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gap);
+  min-height: calc(100vh - var(--header-height) - 200px);
+}
+
 .layout img {
-  margin: auto;
-  max-width: 98%;
   display: block;
+  max-width: 100%;
   height: auto;
+  border-radius: var(--radius);
 }
 
 .layout h1,
 .layout h2 {
   text-align: center;
+}
+
+.container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--gap);
+}
+
+/* Page transition wrapper */
+.pageWrapper {
+  animation: fadeIn 0.4s ease-out;
 }

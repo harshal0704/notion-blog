@@ -1,28 +1,64 @@
-const collectText = (el, acc = []) => {
-  if (el) {
-    if (typeof el === 'string') acc.push(el)
-    if (Array.isArray(el)) el.map((item) => collectText(item, acc))
-    if (typeof el === 'object') collectText(el.props && el.props.children, acc)
+import React from 'react'
+
+function collectText(el: any, acc: string[] = []): string[] {
+  if (typeof el === 'string') {
+    acc.push(el)
+  } else if (el && typeof el === 'object' && el.props) {
+    React.Children.forEach(el.props.children, (child) => {
+      collectText(child, acc)
+    })
   }
-  return acc.join('').trim()
+  return acc
 }
 
-const Heading = ({ children: component, id }: { children: any; id?: any }) => {
-  const children = component.props.children || ''
-  let text = children
+function slugify(str: string): string {
+  return str
+    .toLowerCase()
+    .trim()
+    .replace(/[\s]+/g, '-')
+    .replace(/[^\w-]+/g, '')
+}
 
-  if (null == id) {
-    id = collectText(text)
-      .toLowerCase()
-      .replace(/\s/g, '-')
-      .replace(/[?!:]/g, '')
-  }
+interface HeadingProps {
+  children: React.ReactElement
+}
 
-  return (
-    <a href={`#${id}`} id={id} style={{ color: 'inherit' }}>
-      {component}
-    </a>
-  )
+const Heading = ({ children }: HeadingProps) => {
+  const text = collectText(children).join('')
+  const id = slugify(text)
+
+  const child = React.Children.only(children)
+
+  return React.cloneElement(child, {
+    id,
+    children: (
+      <a
+        href={`#${id}`}
+        style={{
+          color: 'inherit',
+          textDecoration: 'none',
+          position: 'relative' as const,
+        }}
+      >
+        {child.props.children}
+        <span
+          style={{
+            position: 'absolute' as const,
+            left: '-1.5em',
+            opacity: 0,
+            color: 'var(--accent)',
+            fontWeight: 400,
+            fontSize: '0.85em',
+            transition: 'opacity 150ms ease',
+          }}
+          className="heading-anchor"
+          aria-hidden="true"
+        >
+          #
+        </span>
+      </a>
+    ),
+  })
 }
 
 export default Heading

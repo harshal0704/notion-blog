@@ -183,10 +183,10 @@ export function transformBlock(block: any): any {
       properties,
       format,
       parent_id: block.parent?.page_id || block.parent?.block_id || '',
-      content: block.has_children ? [] : undefined,
+      content: block.has_children ? [] : null,
       created_time: block.created_time,
       last_edited_time: block.last_edited_time,
-      file_ids: format.file_ids,
+      file_ids: format.file_ids || null,
     },
   }
 }
@@ -321,7 +321,7 @@ export function transformPageToBlock(page: any): any {
       properties: props,
       format: {},
       parent_id: page.parent?.page_id || page.parent?.block_id || '',
-      content: undefined,
+      content: null,
       created_time: page.created_time,
       last_edited_time: page.last_edited_time,
     },

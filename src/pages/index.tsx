@@ -1,67 +1,77 @@
+import Link from 'next/link'
 import Header from '../components/header'
-import ExtLink from '../components/ext-link'
 import Features from '../components/features'
 import sharedStyles from '../styles/shared.module.css'
+import homeStyles from '../styles/home.module.css'
 
-export default function Index() {
+const Home = () => {
   return (
     <>
       <Header titlePre="Home" />
-      <div className={sharedStyles.layout}>
-        <img
-          src="/vercel-and-notion.png"
-          height="85"
-          width="250"
-          alt="Vercel + Notion"
-        />
-        <h1>My Notion Blog</h1>
-        <h2>
-          Blazing Fast Notion Blog with Next.js'{' '}
-          <ExtLink
-            href="https://github.com/vercel/next.js/issues/9524"
-            className="dotted"
-            style={{ color: 'inherit' }}
-          >
-            SSG
-          </ExtLink>
-        </h2>
-
-        <Features />
-
-        <div className="explanation">
-          <p>
-            This is a statically generated{' '}
-            <ExtLink href="https://nextjs.org">Next.js</ExtLink> site with a{' '}
-            <ExtLink href="https://notion.so">Notion</ExtLink> powered blog that
-            is deployed with <ExtLink href="https://vercel.com">Vercel</ExtLink>
-            . It leverages some upcoming features in Next.js like{' '}
-            <ExtLink href="https://github.com/vercel/next.js/issues/9524">
-              SSG support
-            </ExtLink>{' '}
-            and{' '}
-            <ExtLink href="https://github.com/vercel/next.js/issues/8626">
-              built-in CSS support
-            </ExtLink>{' '}
-            which allow us to achieve all of the benefits listed above including
-            blazing fast speeds, great local editing experience, and always
-            being available!
+      <main className={`${sharedStyles.layout} ${sharedStyles.pageWrapper}`}>
+        <div className={homeStyles.hero}>
+          <div className={homeStyles.heroBadge}>
+            Powered by Notion & Next.js
+          </div>
+          <h1 className={homeStyles.heroTitle}>
+            A modern blog
+            <br />
+            <span className={homeStyles.heroGradient}>built with Notion</span>
+          </h1>
+          <p className={homeStyles.heroDescription}>
+            Write in Notion, publish instantly. Blazing fast static blog with
+            Incremental Static Regeneration, dark mode, and beautiful design.
           </p>
-
-          <p>
-            Get started by creating a new page in Notion and clicking the deploy
-            button below. After you supply your token and the blog index id (the
-            page's id in Notion) we will automatically create the table for you!
-            See{' '}
-            <ExtLink href="https://github.com/ijjk/notion-blog#getting-blog-index-and-token">
-              here in the readme
-            </ExtLink>{' '}
-            for finding the new page's id. To get your token from Notion, login
-            and look for a cookie under www.notion.so with the name `token_v2`.
-            After finding your token and your blog's page id you should be good
-            to go!
-          </p>
+          <div className={homeStyles.heroActions}>
+            <Link href="/blog">
+              <a className={homeStyles.heroButton}>Read the Blog</a>
+            </Link>
+            <a
+              href="https://github.com/ijjk/notion-blog"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={homeStyles.heroButtonSecondary}
+            >
+              View Source
+            </a>
+          </div>
         </div>
-      </div>
+
+        <div className={homeStyles.featuresSection}>
+          <Features />
+        </div>
+
+        <div className={homeStyles.howItWorks}>
+          <h2>How it works</h2>
+          <div className={homeStyles.steps}>
+            <div className={homeStyles.step}>
+              <div className={homeStyles.stepNumber}>1</div>
+              <h3>Write in Notion</h3>
+              <p>
+                Create your blog posts as pages in a Notion database. No code
+                required.
+              </p>
+            </div>
+            <div className={homeStyles.step}>
+              <div className={homeStyles.stepNumber}>2</div>
+              <h3>Connect & Deploy</h3>
+              <p>
+                Set your Notion token and database ID. Deploy to Vercel in one
+                click.
+              </p>
+            </div>
+            <div className={homeStyles.step}>
+              <div className={homeStyles.stepNumber}>3</div>
+              <h3>Auto-Regenerate</h3>
+              <p>
+                Update a post in Notion and your site regenerates in seconds.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
     </>
   )
 }
+
+export default Home
