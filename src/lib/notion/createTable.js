@@ -1,374 +1,77 @@
-// commonjs so it can be run without transpiling
-const { v4: uuid } = require('uuid')
 const fetch = require('node-fetch')
 const {
   BLOG_INDEX_ID: pageId,
   NOTION_TOKEN,
-  API_ENDPOINT,
+  NOTION_API_ENDPOINT,
 } = require('./server-constants')
 
-async function main() {
-  const userId = await getUserId()
-  const transactionId = () => uuid()
-  const collectionId = uuid()
-  const collectionViewId = uuid()
-  const viewId = uuid()
-  const now = Date.now()
-  const pageId1 = uuid()
-  const pageId2 = uuid()
-  const pageId3 = uuid()
-  let existingBlockId = await getExistingexistingBlockId()
-
-  const requestBody = {
-    requestId: uuid(),
-    transactions: [
-      {
-        id: transactionId(),
-        operations: [
-          {
-            id: collectionId,
-            table: 'block',
-            path: [],
-            command: 'update',
-            args: {
-              id: collectionId,
-              type: 'collection_view',
-              collection_id: collectionViewId,
-              view_ids: [viewId],
-              properties: {},
-              created_time: now,
-              last_edited_time: now,
-            },
-          },
-          {
-            id: pageId1,
-            table: 'block',
-            path: [],
-            command: 'update',
-            args: {
-              id: pageId1,
-              type: 'page',
-              parent_id: collectionViewId,
-              parent_table: 'collection',
-              alive: true,
-              properties: {},
-              created_time: now,
-              last_edited_time: now,
-            },
-          },
-          {
-            id: pageId2,
-            table: 'block',
-            path: [],
-            command: 'update',
-            args: {
-              id: pageId2,
-              type: 'page',
-              parent_id: collectionViewId,
-              parent_table: 'collection',
-              alive: true,
-              properties: {},
-              created_time: now,
-              last_edited_time: now,
-            },
-          },
-          {
-            id: pageId3,
-            table: 'block',
-            path: [],
-            command: 'update',
-            args: {
-              id: pageId3,
-              type: 'page',
-              parent_id: collectionViewId,
-              parent_table: 'collection',
-              alive: true,
-              properties: {},
-              created_time: now,
-              last_edited_time: now,
-            },
-          },
-          {
-            id: viewId,
-            table: 'collection_view',
-            path: [],
-            command: 'update',
-            args: {
-              id: viewId,
-              version: 0,
-              type: 'table',
-              name: 'Default View',
-              format: {
-                table_properties: [
-                  { property: 'title', visible: true, width: 276 },
-                  { property: 'S6_"', visible: true },
-                  { property: 'la`A', visible: true },
-                  { property: 'a`af', visible: true },
-                  { property: 'ijjk', visible: true },
-                ],
-                table_wrap: true,
-              },
-              query2: {
-                aggregations: [{ property: 'title', aggregator: 'count' }],
-              },
-              page_sort: [pageId1, pageId2, pageId3],
-              parent_id: collectionId,
-              parent_table: 'block',
-              alive: true,
-            },
-          },
-          {
-            id: collectionViewId,
-            table: 'collection',
-            path: [],
-            command: 'update',
-            args: {
-              id: collectionViewId,
-              schema: {
-                title: { name: 'Page', type: 'title' },
-                'S6_"': { name: 'Slug', type: 'text' },
-                'la`A': { name: 'Published', type: 'checkbox' },
-                'a`af': { name: 'Date', type: 'date' },
-                ijjk: { name: 'Authors', type: 'person' },
-              },
-              format: {
-                collection_page_properties: [
-                  { property: 'S6_"', visible: true },
-                  { property: 'la`A', visible: true },
-                  { property: 'a`af', visible: true },
-                  { property: 'ijjk', visible: true },
-                ],
-              },
-              parent_id: collectionId,
-              parent_table: 'block',
-              alive: true,
-            },
-          },
-          {
-            id: collectionId,
-            table: 'block',
-            path: [],
-            command: 'update',
-            args: { parent_id: pageId, parent_table: 'block', alive: true },
-          },
-          {
-            table: 'block',
-            id: pageId,
-            path: ['content'],
-            command: 'listAfter',
-            args: {
-              ...(existingBlockId
-                ? {
-                    after: existingBlockId,
-                  }
-                : {}),
-              id: collectionId,
-            },
-          },
-          {
-            table: 'block',
-            id: collectionId,
-            path: ['created_by_id'],
-            command: 'set',
-            args: userId,
-          },
-          {
-            table: 'block',
-            id: collectionId,
-            path: ['created_by_table'],
-            command: 'set',
-            args: 'notion_user',
-          },
-          {
-            table: 'block',
-            id: collectionId,
-            path: ['last_edited_time'],
-            command: 'set',
-            args: now,
-          },
-          {
-            table: 'block',
-            id: collectionId,
-            path: ['last_edited_by_id'],
-            command: 'set',
-            args: userId,
-          },
-          {
-            table: 'block',
-            id: collectionId,
-            path: ['last_edited_by_table'],
-            command: 'set',
-            args: 'notion_user',
-          },
-          {
-            table: 'block',
-            id: pageId1,
-            path: ['created_by_id'],
-            command: 'set',
-            args: userId,
-          },
-          {
-            table: 'block',
-            id: pageId1,
-            path: ['created_by_table'],
-            command: 'set',
-            args: 'notion_user',
-          },
-          {
-            table: 'block',
-            id: pageId1,
-            path: ['last_edited_time'],
-            command: 'set',
-            args: now,
-          },
-          {
-            table: 'block',
-            id: pageId1,
-            path: ['last_edited_by_id'],
-            command: 'set',
-            args: userId,
-          },
-          {
-            table: 'block',
-            id: pageId1,
-            path: ['last_edited_by_table'],
-            command: 'set',
-            args: 'notion_user',
-          },
-          {
-            table: 'block',
-            id: pageId2,
-            path: ['created_by_id'],
-            command: 'set',
-            args: userId,
-          },
-          {
-            table: 'block',
-            id: pageId2,
-            path: ['created_by_table'],
-            command: 'set',
-            args: 'notion_user',
-          },
-          {
-            table: 'block',
-            id: pageId2,
-            path: ['last_edited_time'],
-            command: 'set',
-            args: now,
-          },
-          {
-            table: 'block',
-            id: pageId2,
-            path: ['last_edited_by_id'],
-            command: 'set',
-            args: userId,
-          },
-          {
-            table: 'block',
-            id: pageId2,
-            path: ['last_edited_by_table'],
-            command: 'set',
-            args: 'notion_user',
-          },
-          {
-            table: 'block',
-            id: pageId3,
-            path: ['created_by_id'],
-            command: 'set',
-            args: userId,
-          },
-          {
-            table: 'block',
-            id: pageId3,
-            path: ['created_by_table'],
-            command: 'set',
-            args: 'notion_user',
-          },
-          {
-            table: 'block',
-            id: pageId3,
-            path: ['last_edited_time'],
-            command: 'set',
-            args: now,
-          },
-          {
-            table: 'block',
-            id: pageId3,
-            path: ['last_edited_by_id'],
-            command: 'set',
-            args: userId,
-          },
-          {
-            table: 'block',
-            id: pageId3,
-            path: ['last_edited_by_table'],
-            command: 'set',
-            args: 'notion_user',
-          },
-        ],
-      },
-    ],
-  }
-
-  const res = await fetch(`${API_ENDPOINT}/submitTransaction`, {
-    method: 'POST',
-    headers: {
-      cookie: `token_v2=${NOTION_TOKEN}`,
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify(requestBody),
-  })
-
-  if (!res.ok) {
-    throw new Error(`Failed to add table, request status ${res.status}`)
-  }
+const headers = {
+  Authorization: `Bearer ${NOTION_TOKEN}`,
+  'Content-Type': 'application/json',
+  'Notion-Version': '2022-06-28',
 }
 
-async function getExistingexistingBlockId() {
-  const res = await fetch(`${API_ENDPOINT}/loadPageChunk`, {
+async function main() {
+  console.log('Creating database on page:', pageId)
+
+  const dbRes = await fetch(`${NOTION_API_ENDPOINT}/databases`, {
     method: 'POST',
-    headers: {
-      cookie: `token_v2=${NOTION_TOKEN}`,
-      'content-type': 'application/json',
-    },
+    headers,
     body: JSON.stringify({
-      pageId,
-      limit: 25,
-      cursor: { stack: [] },
-      chunkNumber: 0,
-      verticalColumns: false,
+      parent: { type: 'page_id', page_id: pageId },
+      title: [{ type: 'text', text: { content: 'Posts' } }],
+      properties: {
+        Page: { title: {} },
+        Slug: { rich_text: {} },
+        Published: { checkbox: {} },
+        Date: { date: {} },
+        Authors: { people: {} },
+      },
     }),
   })
 
-  if (!res.ok) {
-    throw new Error(
-      `failed to get existing block id, request status: ${res.status}`
-    )
+  if (!dbRes.ok) {
+    const err = await dbRes.text()
+    throw new Error(`Failed to create database: ${dbRes.status} ${err}`)
   }
-  const data = await res.json()
-  const id = Object.keys(data ? data.recordMap.block : {}).find(
-    id => id !== pageId
+
+  const db = await dbRes.json()
+  console.log('Database created:', db.id)
+
+  const pages = [
+    { title: 'Draft Post', slug: 'draft-post', published: false },
+    { title: 'First Post', slug: 'first-post', published: true },
+    { title: 'Second Post', slug: 'second-post', published: true },
+  ]
+
+  for (const p of pages) {
+    const pageRes = await fetch(`${NOTION_API_ENDPOINT}/pages`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        parent: { database_id: db.id },
+        properties: {
+          Page: { title: [{ text: { content: p.title } }] },
+          Slug: { rich_text: [{ text: { content: p.slug } }] },
+          Published: { checkbox: p.published },
+          Date: { date: { start: new Date().toISOString() } },
+        },
+      }),
+    })
+
+    if (!pageRes.ok) {
+      const err = await pageRes.text()
+      throw new Error(
+        `Failed to create page "${p.title}": ${pageRes.status} ${err}`
+      )
+    }
+    console.log('Created page:', p.title)
+  }
+
+  console.log('Done! Database ID:', db.id)
+  console.log(
+    'Your BLOG_INDEX_ID should be the page ID this database was created on:'
   )
-  return id || uuid()
-}
-
-async function getUserId() {
-  const res = await fetch(`${API_ENDPOINT}/loadUserContent`, {
-    method: 'POST',
-    headers: {
-      cookie: `token_v2=${NOTION_TOKEN}`,
-      'content-type': 'application/json',
-    },
-    body: '{}',
-  })
-
-  if (!res.ok) {
-    throw new Error(
-      `failed to get Notion user id, request status: ${res.status}`
-    )
-  }
-  const data = await res.json()
-  return Object.keys(data.recordMap.notion_user)[0]
 }
 
 module.exports = main

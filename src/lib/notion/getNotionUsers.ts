@@ -1,24 +1,17 @@
-import rpc from './rpc'
+import { notionFetch } from './rpc'
 
 export default async function getNotionUsers(ids: string[]) {
-  const { results = [] } = await rpc('getRecordValues', {
-    requests: ids.map((id: string) => ({
-      id,
-      table: 'notion_user',
-    })),
-  })
-
   const users: any = {}
 
-  for (const result of results) {
-    const { value } = result || { value: {} }
-    const { given_name, family_name } = value
-    let full_name = given_name || ''
-
-    if (family_name) {
-      full_name = `${full_name} ${family_name}`
+  for (const id of ids) {
+    try {
+      const user = await notionFetch(`/users/${id}`)
+      const { name } = user
+      users[id] = { full_name: name || '' }
+    } catch (err) {
+      console.warn(`Failed to fetch user ${id}`)
+      users[id] = { full_name: '' }
     }
-    users[value.id] = { full_name }
   }
 
   return { users }

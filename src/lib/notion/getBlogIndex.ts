@@ -1,9 +1,9 @@
 import { Sema } from 'async-sema'
-import rpc, { values } from './rpc'
 import getTableData from './getTableData'
 import { getPostPreview } from './getPostPreview'
 import { readFile, writeFile } from '../fs-helpers'
 import { BLOG_INDEX_ID, BLOG_INDEX_CACHE } from './server-constants'
+import { notionFetch, transformBlock } from './rpc'
 
 export default async function getBlogIndex(previews = true) {
   let postsTable: any = null
@@ -20,23 +20,40 @@ export default async function getBlogIndex(previews = true) {
 
   if (!postsTable) {
     try {
-      const data = await rpc('loadPageChunk', {
-        pageId: BLOG_INDEX_ID,
-        limit: 100, // TODO: figure out Notion's way of handling pagination
-        cursor: { stack: [] },
-        chunkNumber: 0,
-        verticalColumns: false,
-      })
-
-      // Parse table with posts
-      const tableBlock = values(data.recordMap.block).find(
-        (block: any) => block.value.type === 'collection_view'
+      // Get all children of the blog index page
+      const childrenData = await notionFetch(
+        `/blocks/${BLOG_INDEX_ID}/children`
       )
 
-      postsTable = await getTableData(tableBlock, true)
+      // Find the database (collection_view) block
+      const tableBlock = (childrenData.results || []).find(
+        (block: any) =>
+          block.type === 'child_database' || block.type === 'table'
+      )
+
+      if (!tableBlock) {
+        throw new Error('No database found on blog index page')
+      }
+
+      // Get the database details for schema
+      const dbData = await notionFetch(`/databases/${tableBlock.id}`)
+
+      // Create a mock collection block with the info getTableData needs
+      const mockCollectionBlock = {
+        value: {
+          id: tableBlock.id,
+          collection_id: tableBlock.id,
+          view_ids: [tableBlock.id],
+          type:
+            tableBlock.type === 'child_database' ? 'collection_view' : 'table',
+        },
+      }
+
+      postsTable = await getTableData(mockCollectionBlock, true)
     } catch (err) {
       console.warn(
-        `Failed to load Notion posts, have you run the create-table script?`
+        `Failed to load Notion posts, have you run the create-table script?`,
+        err
       )
       return {}
     }
