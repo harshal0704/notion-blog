@@ -6,16 +6,16 @@ import styles from '../styles/header.module.css'
 
 interface HeaderProps {
   titlePre?: string
+  description?: string
 }
 
-const Header = ({ titlePre }: HeaderProps) => {
+const Header = ({ titlePre, description }: HeaderProps) => {
   const router = useRouter()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [theme, setTheme] = useState<'light' | 'dark'>('dark')
 
   useEffect(() => {
-    // Check system preference or stored preference
     const stored = localStorage.getItem('theme') as 'light' | 'dark' | null
     const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
     const initial = stored || (systemDark ? 'dark' : 'light')
@@ -43,25 +43,30 @@ const Header = ({ titlePre }: HeaderProps) => {
   }, [router.asPath])
 
   const title = titlePre ? `${titlePre} | Harshal Patel` : 'Harshal Patel'
+  const metaDescription =
+    description ||
+    'Technical tutorials and insights by Harshal Patel - Creative Developer & Problem Solver'
 
   return (
     <>
       <Head>
         <title>{title}</title>
         <meta charSet="utf-8" />
-        <meta
-          name="description"
-          content="Technical tutorials and insights by Harshal Patel - Creative Developer & Problem Solver"
-        />
+        <meta name="description" content={metaDescription} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta property="og:title" content={title} />
-        <meta
-          property="og:description"
-          content="Technical tutorials and insights by Harshal Patel"
-        />
+        <meta property="og:description" content={metaDescription} />
         <meta property="og:image" content="/og-image.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Harshal Patel" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={metaDescription} />
         <meta name="twitter:image" content="/og-image.png" />
+        <link
+          rel="canonical"
+          href={`https://logs.harshal.pro${router.asPath}`}
+        />
       </Head>
       <header
         className={`${styles.header} ${scrolled ? styles.headerScrolled : ''}`}
@@ -77,24 +82,6 @@ const Header = ({ titlePre }: HeaderProps) => {
 
           <div className={styles.headerRight}>
             <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}>
-              <Link href="/">
-                <a
-                  className={`${styles.navLink} ${
-                    router.pathname === '/' ? styles.active : ''
-                  }`}
-                >
-                  Home
-                </a>
-              </Link>
-              <Link href="/blog">
-                <a
-                  className={`${styles.navLink} ${
-                    router.pathname === '/blog' ? styles.active : ''
-                  }`}
-                >
-                  Writing
-                </a>
-              </Link>
               <Link href="/contact">
                 <a
                   className={`${styles.navLink} ${

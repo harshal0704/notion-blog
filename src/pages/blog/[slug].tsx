@@ -81,6 +81,32 @@ const RenderPost = ({ post, redirect, preview }) => {
   const router = useRouter()
   const [progress, setProgress] = useState(0)
 
+  const structuredData = post
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.Page,
+        datePublished: post.Date
+          ? new Date(post.Date).toISOString()
+          : undefined,
+        author: {
+          '@type': 'Person',
+          name: 'Harshal Patel',
+          url: 'https://harshal.pro',
+        },
+        publisher: {
+          '@type': 'Person',
+          name: 'Harshal Patel',
+        },
+        description:
+          post.preview?.[0]?.[0] || `Technical tutorial by Harshal Patel`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `https://logs.harshal.pro/blog/${post.Slug}`,
+        },
+      }
+    : null
+
   let listTagName: string | null = null
   let listLastId: string | null = null
   let listMap: {
@@ -151,7 +177,18 @@ const RenderPost = ({ post, redirect, preview }) => {
 
   return (
     <>
-      <Header titlePre={post.Page} />
+      <Header
+        titlePre={post.Page}
+        description={
+          post.preview?.[0]?.[0] || `Technical tutorial by Harshal Patel`
+        }
+      />
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      )}
       <div
         className={blogStyles.readingProgress}
         style={{ transform: `scaleX(${progress})` }}

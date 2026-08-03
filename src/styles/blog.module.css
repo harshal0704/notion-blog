@@ -4,19 +4,22 @@
 }
 
 .blogHeader {
-  text-align: center;
   margin-bottom: var(--gap-quad);
 }
 
-.blogHeader h1 {
-  font-size: 2.75rem;
-  margin-bottom: var(--gap-half);
-  letter-spacing: -0.03em;
+.blogTitle {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: var(--gap);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
-.blogHeader p {
-  color: var(--text-tertiary);
+.blogSubtitle {
+  color: var(--text-secondary);
   font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 520px;
 }
 
 .postList {
@@ -76,6 +79,10 @@
   font-family: var(--font-mono);
 }
 
+.postDate {
+  color: var(--text-tertiary);
+}
+
 .postMetaDot {
   width: 3px;
   height: 3px;
@@ -101,32 +108,6 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-.postAuthors {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-half);
-  margin-top: var(--gap);
-  font-size: 0.85rem;
-  color: var(--text-tertiary);
-}
-
-.postAuthorsList {
-  display: flex;
-  gap: var(--gap-quarter);
-}
-
-.postAuthorBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  background: var(--accent-light);
-  color: var(--accent);
-  border-radius: var(--radius-full);
-  font-size: 0.8rem;
-  font-weight: 500;
 }
 
 /* Status badges */
@@ -209,7 +190,7 @@
 }
 
 .post h1 {
-  font-size: 2.75rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
   margin-bottom: var(--gap);
   line-height: 1.15;
   letter-spacing: -0.03em;
