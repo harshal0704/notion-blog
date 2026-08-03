@@ -1,10 +1,9 @@
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type React from 'react'
-import { useInView } from 'motion/react'
 import { annotate } from 'rough-notation'
-import { RoughAnnotation } from 'rough-notation/lib/model'
+import type { RoughAnnotation } from 'rough-notation/lib/model'
 
 type AnnotationAction =
   | 'highlight'
@@ -27,6 +26,30 @@ interface HighlighterProps {
   isView?: boolean
 }
 
+function useInView(ref: React.RefObject<HTMLElement>, once = true) {
+  const [isInView, setIsInView] = useState(false)
+
+  useLayoutEffect(() => {
+    const element = ref.current
+    if (!element) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true)
+          if (once) observer.disconnect()
+        }
+      },
+      { threshold: 0.1, rootMargin: '-10%' }
+    )
+
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [ref, once])
+
+  return isInView
+}
+
 export function Highlighter({
   children,
   action = 'highlight',
@@ -39,12 +62,7 @@ export function Highlighter({
   isView = false,
 }: HighlighterProps) {
   const elementRef = useRef<HTMLSpanElement>(null)
-
-  const isInView = useInView(elementRef, {
-    once: true,
-    margin: '-10%',
-  })
-
+  const isInView = useInView(elementRef, true)
   const shouldShow = !isView || isInView
 
   useLayoutEffect(() => {
