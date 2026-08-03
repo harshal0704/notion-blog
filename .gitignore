@@ -29,3 +29,9 @@ yarn-error.log*
 
 .now
 .vercel
+
+# Impeccable skill files
+.gemini/
+.impeccable/
+.opencode/
+PRODUCT.md

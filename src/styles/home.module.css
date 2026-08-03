@@ -1,25 +1,35 @@
 .hero {
   text-align: center;
-  padding: var(--gap-triple) 0;
-  animation: fadeIn 0.5s ease-out;
+  padding: var(--gap-quad) 0 var(--gap-triple);
+  animation: fadeIn 0.6s ease-out;
 }
 
 .heroBadge {
-  display: inline-block;
-  padding: 6px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 8px 18px;
   font-size: 0.8rem;
   font-weight: 500;
-  color: var(--accent);
-  background: var(--accent-light);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
   border-radius: var(--radius-full);
   margin-bottom: var(--gap-double);
 }
 
+.badgeDot {
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
 .heroTitle {
-  font-size: 3.5rem;
+  font-size: 4rem;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.05;
   letter-spacing: -0.04em;
   margin-bottom: var(--gap);
   color: var(--text-primary);
@@ -33,9 +43,9 @@
 }
 
 .heroDescription {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: var(--text-secondary);
-  max-width: 540px;
+  max-width: 520px;
   margin: 0 auto var(--gap-double);
   line-height: 1.7;
 }
@@ -50,11 +60,13 @@
 .heroButton {
   display: inline-flex;
   align-items: center;
-  padding: 12px 28px;
+  gap: 0.5rem;
+  padding: 14px 28px;
   font-size: 0.95rem;
   font-weight: 600;
   color: white;
-  background: var(--accent);
+  background: var(--accent-gradient);
+  background-size: 200% 200%;
   border: none;
   border-radius: var(--radius);
   text-decoration: none;
@@ -63,20 +75,19 @@
 }
 
 .heroButton:hover {
-  background: var(--accent-hover);
-  color: white;
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-lg);
+  background-position: 100% 0;
 }
 
 .heroButtonSecondary {
   display: inline-flex;
   align-items: center;
-  padding: 12px 28px;
+  padding: 14px 28px;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--text-primary);
-  background: var(--bg-primary);
+  color: var(--text-secondary);
+  background: transparent;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   text-decoration: none;
@@ -85,75 +96,189 @@
 }
 
 .heroButtonSecondary:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+  background: var(--bg-tertiary);
 }
 
-.featuresSection {
+/* Stats Section */
+.statsSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--gap-double);
   padding: var(--gap-triple) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: var(--gap-triple) 0;
 }
 
-.howItWorks {
-  padding: var(--gap-triple) 0;
+.stat {
   text-align: center;
 }
 
-.howItWorks h2 {
-  font-size: 2rem;
-  margin-bottom: var(--gap-double);
+.statNumber {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 0.5rem;
 }
 
-.steps {
+.statLabel {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.statDivider {
+  width: 1px;
+  height: 48px;
+  background: var(--border);
+}
+
+/* Focus Section */
+.focusSection {
+  padding: var(--gap-quad) 0;
+}
+
+.sectionTitle {
+  font-size: 1.75rem;
+  text-align: center;
+  margin-bottom: var(--gap-double);
+  letter-spacing: -0.02em;
+}
+
+.focusGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--gap-double);
-  max-width: 900px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+  max-width: 800px;
   margin: 0 auto;
 }
 
-.step {
-  text-align: center;
+.focusCard {
   padding: var(--gap-double);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition);
 }
 
-.stepNumber {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.focusCard:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.focusIcon {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: var(--accent-light);
+  border-radius: var(--radius);
   color: var(--accent);
-  font-size: 1.25rem;
-  font-weight: 700;
   margin-bottom: var(--gap);
 }
 
-.step h3 {
-  font-size: 1.125rem;
-  margin-bottom: var(--gap-half);
+.focusCard h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
 }
 
-.step p {
-  color: var(--text-tertiary);
+.focusCard p {
   font-size: 0.9rem;
+  color: var(--text-tertiary);
   line-height: 1.6;
+  margin: 0;
+}
+
+/* About Section */
+.aboutSection {
+  padding: var(--gap-quad) 0;
+  text-align: center;
+}
+
+.aboutContent {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.aboutContent h2 {
+  font-size: 1.75rem;
+  margin-bottom: var(--gap);
+  letter-spacing: -0.02em;
+}
+
+.aboutContent p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--gap-double);
+}
+
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.techItem {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
 }
 
 @media (max-width: 768px) {
   .heroTitle {
-    font-size: 2.5rem;
+    font-size: 2.75rem;
   }
 
   .heroDescription {
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 
-  .steps {
-    grid-template-columns: 1fr;
+  .statsSection {
+    flex-direction: column;
     gap: var(--gap);
+  }
+
+  .statDivider {
+    width: 48px;
+    height: 1px;
+  }
+
+  .focusGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroTitle {
+    font-size: 2.25rem;
+  }
+
+  .heroActions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .heroButton,
+  .heroButtonSecondary {
+    width: 100%;
+    justify-content: center;
   }
 }

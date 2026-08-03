@@ -7,26 +7,17 @@
   justify-content: center;
   min-height: var(--header-height);
   padding: 0 var(--gap);
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid transparent;
-  transition: border-color var(--transition), background-color var(--transition);
+  transition: all var(--transition);
 }
 
 .headerScrolled {
   border-bottom-color: var(--border);
-  background: rgba(255, 255, 255, 0.92);
-}
-
-@media (prefers-color-scheme: dark) {
-  .header {
-    background: rgba(15, 23, 42, 0.8);
-  }
-
-  .headerScrolled {
-    background: rgba(15, 23, 42, 0.92);
-  }
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-sm);
 }
 
 .headerInner {
@@ -37,87 +28,140 @@
   width: 100%;
 }
 
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+}
+
 .logo {
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--text-primary);
   text-decoration: none;
   letter-spacing: -0.02em;
   display: flex;
   align-items: center;
-  gap: var(--gap-half);
+  gap: 0.5rem;
+  transition: opacity var(--transition-fast);
 }
 
 .logo:hover {
-  color: var(--accent);
+  opacity: 0.8;
+}
+
+.logoText {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .logoDot {
   display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
+  width: 4px;
+  height: 4px;
+  background: var(--text-tertiary);
   border-radius: 50%;
+}
+
+.logoLabel {
+  color: var(--text-tertiary);
+  font-weight: 500;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: var(--gap);
+  gap: var(--gap-double);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.nav a {
+.navLink {
   position: relative;
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
   padding: var(--gap-half) 0;
   transition: color var(--transition-fast);
+  letter-spacing: 0.01em;
 }
 
-.nav a::after {
+.navLink::after {
   content: '';
   position: absolute;
   bottom: 0;
-  left: 0;
+  left: 50%;
   width: 0;
   height: 2px;
-  background: var(--accent);
+  background: var(--accent-gradient);
   border-radius: 1px;
-  transition: width var(--transition);
+  transition: all var(--transition);
+  transform: translateX(-50%);
 }
 
-.nav a:hover {
+.navLink:hover {
   color: var(--text-primary);
 }
 
-.nav a:hover::after {
+.navLink:hover::after {
   width: 100%;
 }
 
-.nav a.active {
-  color: var(--accent);
+.active {
+  color: var(--text-primary);
 }
 
-.nav a.active::after {
+.active::after {
   width: 100%;
+}
+
+.themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.themeToggle:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: var(--bg-tertiary);
 }
 
 /* Mobile menu */
 .menuButton {
   display: none;
   background: none;
-  border: none;
+  border: 1px solid var(--border);
   cursor: pointer;
-  padding: var(--gap-half);
-  color: var(--text-primary);
+  padding: 0.5rem;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
 }
 
-@media (max-width: 640px) {
+.menuButton:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: var(--bg-tertiary);
+}
+
+@media (max-width: 768px) {
   .menuButton {
     display: flex;
     align-items: center;
@@ -135,10 +179,17 @@
     top: var(--header-height);
     left: 0;
     right: 0;
-    background: var(--bg-primary);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     border-bottom: 1px solid var(--border);
     padding: var(--gap) var(--gap-double);
     gap: var(--gap);
     animation: fadeIn 0.2s ease-out;
+  }
+
+  .navLink {
+    padding: var(--gap) 0;
+    font-size: 1rem;
   }
 }

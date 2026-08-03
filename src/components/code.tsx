@@ -13,6 +13,7 @@ import 'prismjs/components/prism-go'
 import 'prismjs/components/prism-rust'
 import 'prismjs/components/prism-sql'
 import 'prismjs/components/prism-yaml'
+import styles from '../styles/code.module.css'
 
 interface CodeProps {
   children: string
@@ -51,50 +52,14 @@ const Code = ({ children, language = 'javascript' }: CodeProps) => {
   )
 
   return (
-    <div style={{ position: 'relative' as const, margin: '1.5rem 0' }}>
-      <div
-        style={{
-          position: 'absolute' as const,
-          top: '12px',
-          right: '12px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          zIndex: 1,
-        }}
-      >
-        <span
-          style={{
-            fontSize: '0.7rem',
-            fontWeight: 600,
-            textTransform: 'uppercase' as const,
-            letterSpacing: '0.05em',
-            color: 'var(--text-tertiary)',
-            background: 'var(--bg-primary)',
-            padding: '2px 8px',
-            borderRadius: 'var(--radius-sm)',
-            border: '1px solid var(--border)',
-          }}
-        >
+    <div className={styles.codeBlock}>
+      <div className={styles.codeHeader}>
+        <span className={styles.langLabel}>
           {LANG_LABELS[language] || language}
         </span>
         <button
           onClick={handleCopy}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '4px',
-            padding: '4px 10px',
-            fontSize: '0.7rem',
-            fontWeight: 500,
-            fontFamily: 'var(--font-sans)',
-            color: copied ? '#22c55e' : 'var(--text-tertiary)',
-            background: 'var(--bg-primary)',
-            border: '1px solid var(--border)',
-            borderRadius: 'var(--radius-sm)',
-            cursor: 'pointer',
-            transition: 'all 150ms ease',
-          }}
+          className={`${styles.copyButton} ${copied ? styles.copied : ''}`}
           aria-label="Copy code"
         >
           {copied ? (
@@ -133,7 +98,7 @@ const Code = ({ children, language = 'javascript' }: CodeProps) => {
           )}
         </button>
       </div>
-      <pre style={{ margin: 0, paddingTop: '2.5rem' }}>
+      <pre className={styles.pre}>
         <code
           className={`language-${language}`}
           dangerouslySetInnerHTML={{ __html: html }}

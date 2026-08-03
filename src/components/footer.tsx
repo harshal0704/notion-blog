@@ -9,23 +9,25 @@ const Footer = () => {
           <div className={styles.footerSection}>
             <Link href="/">
               <a className={styles.footerLogo}>
+                <span className={styles.logoText}>HP</span>
                 <span className={styles.logoDot} />
-                Notion Blog
+                <span className={styles.logoLabel}>logs</span>
               </a>
             </Link>
             <p className={styles.footerDescription}>
-              A modern blog powered by Notion and Next.js
+              Technical tutorials and insights on creative engineering, systems
+              thinking, and building things that matter.
             </p>
           </div>
 
           <div className={styles.footerSection}>
-            <h4 className={styles.footerHeading}>Navigation</h4>
+            <h4 className={styles.footerHeading}>Navigate</h4>
             <nav className={styles.footerNav}>
               <Link href="/">
                 <a>Home</a>
               </Link>
               <Link href="/blog">
-                <a>Blog</a>
+                <a>Writing</a>
               </Link>
               <Link href="/contact">
                 <a>Contact</a>
@@ -37,18 +39,39 @@ const Footer = () => {
             <h4 className={styles.footerHeading}>Connect</h4>
             <nav className={styles.footerNav}>
               <a
-                href="https://github.com/ijjk/notion-blog"
+                href="https://harshal.pro"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Portfolio
+              </a>
+              <a
+                href="https://github.com/harshal0704"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 GitHub
               </a>
               <a
-                href="https://twitter.com/_ijjk"
+                href="https://www.linkedin.com/in/harshalsp/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Twitter
+                LinkedIn
+              </a>
+              <a
+                href="https://x.com/HarshalSanjayP7"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                X / Twitter
+              </a>
+              <a
+                href="https://medium.com/@harshalsanjaypatel1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Medium
               </a>
             </nav>
           </div>
@@ -56,12 +79,12 @@ const Footer = () => {
 
         <div className={styles.footerBottom}>
           <p>
-            Deploy your own!{' '}
+            Built with Notion & Next.js. Powered by{' '}
             <a
-              href="https://vercel.com/new/git/external?repository-url=https://github.com/ijjk/notion-blog/tree/main&project-name=notion-blog&repository-name=notion-blog"
+              href="https://vercel.com"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.deployLink}
+              className={styles.vercelLink}
             >
               Vercel
             </a>
